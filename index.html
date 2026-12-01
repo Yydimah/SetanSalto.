@@ -98,6 +98,9 @@
   </footer>
 
   <div id="cart-toast" class="pointer-events-none fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 translate-y-3 border border-white/10 border-l-2 border-l-[#ed2939] bg-[#171717] px-5 py-3 text-sm text-white opacity-0 shadow-xl transition duration-200" role="status" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="product-dialog" class="w-[calc(100%-2rem)] max-w-3xl border border-white/10 bg-[#111] p-0 text-[#f5f2ea] shadow-2xl backdrop:bg-black/75">
+    <div id="product-detail"></div>
+  </dialog>
   <div id="cart-backdrop" class="fixed inset-0 z-40 hidden bg-black/35 opacity-0 transition-opacity" aria-hidden="true"></div>
   <aside id="cart-drawer" class="drawer-scroll fixed inset-y-0 right-0 z-50 flex w-full max-w-[480px] translate-x-full flex-col bg-[#111] shadow-2xl transition-transform duration-300" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
     <div class="flex items-center justify-between border-b border-white/10 px-5 py-5 sm:px-7">
@@ -152,12 +155,12 @@
 
   <script>
     const products = [
-      { id: "kaos-3224", name: "Kaos 3224", price: 289000, category: "KAOS", image: "images/product-1.jpeg", alt: "Kaos hitam Setan Salto 3224 dengan desain dua sisi", colors: [{ name: "Hitam", hex: "#252323" }] },
-      { id: "kaos-cyclepank", name: "Kaos Cyclepank", price: 329000, category: "KAOS", image: "images/product-2.jpeg", alt: "Kaos hitam Cyclepank dengan desain Without Drunkenness or Prayer", colors: [{ name: "Hitam", hex: "#252323" }] },
-      { id: "kaos-setansalto", name: "Kaos Setan Salto", price: 379000, category: "KAOS", image: "images/product-3.jpeg", alt: "Kaos hitam Setan Salto dengan ilustrasi depan dan desain 3224 di belakang", colors: [{ name: "Hitam", hex: "#252323" }] },
-      { id: "kaos-3224-putih", name: "Kaos 3224 Hitam", price: 459000, category: "KAOS", image: "images/product-4.jpeg", alt: "Kaos hitam 3224 dengan desain Setan Salto", colors: [{ name: "Hitam", hex: "#252323" }] },
-      { id: "kaos-setansalto-putih", name: "Kaos Setan Salto Putih", price: 349000, category: "KAOS", image: "images/product-5.jpeg", alt: "Kaos putih Setan Salto dengan desain kepalan tangan", colors: [{ name: "Putih", hex: "#f0eee8" }] },
-      { id: "kaos-3224-fist", name: "Kaos 3224 Fist", price: 199000, category: "KAOS", image: "images/product-6.jpeg", alt: "Kaos putih 3224 dengan desain kepalan tangan", colors: [{ name: "Putih", hex: "#f0eee8" }] }
+      { id: "kaos-3224", name: "Kaos 3224", description: "Kaos hitam dengan desain 3224 Setan Salto di bagian depan dan belakang.", price: 289000, category: "KAOS", image: "images/product-1.jpeg", alt: "Kaos hitam Setan Salto 3224 dengan desain dua sisi", colors: [{ name: "Hitam", hex: "#252323" }] },
+      { id: "kaos-cyclepank", name: "Kaos Cyclepank", description: "Kaos hitam Cyclepank dengan grafis bertuliskan “Without Drunkenness or Prayer”.", price: 329000, category: "KAOS", image: "images/product-2.jpeg", alt: "Kaos hitam Cyclepank dengan desain Without Drunkenness or Prayer", colors: [{ name: "Hitam", hex: "#252323" }] },
+      { id: "kaos-setansalto", name: "Kaos Setan Salto", description: "Kaos hitam dengan ilustrasi Setan Salto di bagian depan dan desain 3224 di bagian belakang.", price: 379000, category: "KAOS", image: "images/product-3.jpeg", alt: "Kaos hitam Setan Salto dengan ilustrasi depan dan desain 3224 di belakang", colors: [{ name: "Hitam", hex: "#252323" }] },
+      { id: "kaos-3224-putih", name: "Kaos 3224 Hitam", description: "Kaos hitam dengan grafis 3224 dan identitas Setan Salto.", price: 459000, category: "KAOS", image: "images/product-4.jpeg", alt: "Kaos hitam 3224 dengan desain Setan Salto", colors: [{ name: "Hitam", hex: "#252323" }] },
+      { id: "kaos-setansalto-putih", name: "Kaos Setan Salto Putih", description: "Kaos putih dengan desain Setan Salto dan ilustrasi kepalan tangan.", price: 349000, category: "KAOS", image: "images/product-5.jpeg", alt: "Kaos putih Setan Salto dengan desain kepalan tangan", colors: [{ name: "Putih", hex: "#f0eee8" }] },
+      { id: "kaos-3224-fist", name: "Kaos 3224 Fist", description: "Kaos putih yang memadukan desain 3224 dengan ilustrasi kepalan tangan.", price: 199000, category: "KAOS", image: "images/product-6.jpeg", alt: "Kaos putih 3224 dengan desain kepalan tangan", colors: [{ name: "Putih", hex: "#f0eee8" }] }
     ];
 
     const cart = new Map();
@@ -170,6 +173,8 @@
     const checkoutMessage = document.getElementById("checkout-message");
     const whatsappButton = document.getElementById("whatsapp-button");
     const cartToast = document.getElementById("cart-toast");
+    const productDialog = document.getElementById("product-dialog");
+    const productDetail = document.getElementById("product-detail");
 
     function showCartToast(productName) {
       cartToast.textContent = `${productName} ditambahkan ke tas`;
@@ -183,13 +188,13 @@
     function renderProducts() {
       productGrid.innerHTML = products.map((product) => `
         <article class="product-card min-w-0">
-          <div class="group relative aspect-[.78] overflow-hidden bg-[#1c1c1c]">
+          <button type="button" data-detail="${product.id}" aria-label="Lihat detail ${product.name}" class="group relative block aspect-[.78] w-full overflow-hidden bg-[#1c1c1c] text-left">
             <img class="product-image h-full w-full object-cover" src="${product.image}" alt="${product.alt}" loading="lazy">
             <span class="absolute left-3 top-3 bg-[#ed2939] px-2.5 py-1.5 text-[8px] font-bold tracking-[.15em] text-white sm:left-4 sm:top-4 sm:text-[9px]">${product.category}</span>
-          </div>
+          </button>
           <div class="pt-4">
             <div class="flex items-start justify-between gap-2">
-              <div><h3 class="brand-serif text-base sm:text-lg">${product.name}</h3><p class="mt-1 text-xs font-medium">${formatRupiah(product.price)}</p></div>
+              <div><h3><button type="button" data-detail="${product.id}" class="brand-serif text-left text-base transition hover:text-[#ed2939] sm:text-lg">${product.name}</button></h3><p class="mt-1 text-xs font-medium">${formatRupiah(product.price)}</p></div>
               <div class="flex gap-1.5 pt-1.5" role="group" aria-label="Pilih warna ${product.name}">
                 ${product.colors.map((color, index) => `<label class="cursor-pointer" title="${color.name}"><input class="color-swatch sr-only" type="radio" name="color-${product.id}" value="${color.name}" ${index === 0 ? "checked" : ""} aria-label="${color.name}"><span class="block h-3.5 w-3.5 rounded-full border border-white/20 sm:h-4 sm:w-4" style="background-color:${color.hex}"></span></label>`).join("")}
               </div>
@@ -202,6 +207,41 @@
             </div>
           </div>
         </article>`).join("");
+    }
+
+    function openProductDetails(product) {
+      const selectedSize = productGrid.querySelector(`input[name="size-${product.id}"]:checked`)?.value || "M";
+      const selectedColor = productGrid.querySelector(`input[name="color-${product.id}"]:checked`)?.value || product.colors[0].name;
+      productDetail.innerHTML = `
+        <div class="grid sm:grid-cols-2">
+          <img class="max-h-[70vh] min-h-64 w-full object-cover sm:h-full" src="${product.image}" alt="${product.alt}">
+          <div class="p-5 sm:p-8">
+            <div class="flex items-start justify-between gap-4">
+              <div><p class="text-[9px] font-semibold tracking-[.2em] text-[#ed2939]">${product.category}</p><h2 class="brand-serif mt-2 text-2xl sm:text-3xl">${product.name}</h2></div>
+              <button type="button" data-close-detail class="grid h-9 w-9 shrink-0 place-items-center rounded-full transition hover:bg-white/10" aria-label="Tutup detail produk">×</button>
+            </div>
+            <p class="mt-3 text-sm leading-6 text-[#aaa]">${product.description}</p>
+            <p class="mt-5 text-lg font-semibold">${formatRupiah(product.price)}</p>
+            <fieldset class="mt-6">
+              <legend class="mb-2 text-xs font-semibold">Warna</legend>
+              <div class="flex flex-wrap gap-2">${product.colors.map((color) => `<label class="cursor-pointer"><input class="color-swatch detail-color sr-only" type="radio" name="detail-color" value="${color.name}" ${color.name === selectedColor ? "checked" : ""}><span class="block border border-white/20 px-3 py-2 text-xs transition hover:border-[#ed2939]">${color.name}</span></label>`).join("")}</div>
+            </fieldset>
+            <fieldset class="mt-5">
+              <legend class="mb-2 text-xs font-semibold">Ukuran</legend>
+              <div class="flex gap-2">${["S", "M", "L", "XL"].map((size) => `<label class="cursor-pointer"><input class="detail-size size-option sr-only" type="radio" name="detail-size" value="${size}" ${size === selectedSize ? "checked" : ""}><span class="grid h-9 min-w-9 place-items-center border border-white/20 px-2 text-xs transition hover:border-[#ed2939]">${size}</span></label>`).join("")}</div>
+            </fieldset>
+            <button type="button" data-detail-add="${product.id}" class="mt-7 w-full bg-[#ed2939] px-5 py-3.5 text-xs font-bold tracking-[.08em] text-white transition hover:bg-[#c81929]">TAMBAH KE TAS</button>
+          </div>
+        </div>`;
+      productDialog.showModal();
+    }
+
+    function addToCart(product, size, color) {
+      const key = `${product.id}-${size}-${color}`;
+      const existing = cart.get(key);
+      cart.set(key, { product, size, color, quantity: (existing?.quantity || 0) + 1 });
+      renderCart();
+      showCartToast(product.name);
     }
 
     function cartQuantity() {
@@ -225,6 +265,7 @@
           <img class="h-24 w-[76px] shrink-0 object-cover" src="${item.product.image}" alt="${item.product.alt}">
           <div class="min-w-0 flex-1">
             <div class="flex justify-between gap-2"><div><h3 class="brand-serif text-base">${item.product.name}</h3><p class="mt-1 text-[10px] text-[#aaa]">Ukuran ${item.size} · ${item.color}</p></div><button type="button" data-remove="${key}" class="self-start p-1 text-[#888] hover:text-[#ed2939]" aria-label="Hapus ${item.product.name}"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg></button></div>
+            <p class="mt-2 text-[10px] leading-4 text-[#888]">${item.product.description}</p>
             <div class="mt-3 flex items-center justify-between"><div class="flex items-center border border-white/20"><button type="button" data-quantity="-1" data-key="${key}" class="grid h-7 w-7 place-items-center text-sm hover:bg-white/10" aria-label="Kurangi jumlah">−</button><span class="w-7 text-center text-xs">${item.quantity}</span><button type="button" data-quantity="1" data-key="${key}" class="grid h-7 w-7 place-items-center text-sm hover:bg-white/10" aria-label="Tambah jumlah">+</button></div><p class="text-xs font-semibold">${formatRupiah(item.product.price * item.quantity)}</p></div>
           </div>
         </div>`).join("");
@@ -249,17 +290,39 @@
     }
 
     productGrid.addEventListener("click", (event) => {
+      const detailButton = event.target.closest("[data-detail]");
+      if (detailButton) {
+        const product = products.find((item) => item.id === detailButton.dataset.detail);
+        if (product) openProductDetails(product);
+        return;
+      }
       const button = event.target.closest("[data-add]");
       if (!button) return;
       const product = products.find((item) => item.id === button.dataset.add);
       if (!product) return;
       const size = productGrid.querySelector(`input[name="size-${product.id}"]:checked`).value;
       const color = productGrid.querySelector(`input[name="color-${product.id}"]:checked`).value;
-      const key = `${product.id}-${size}-${color}`;
-      const existing = cart.get(key);
-      cart.set(key, { product, size, color, quantity: (existing?.quantity || 0) + 1 });
-      renderCart();
-      showCartToast(product.name);
+      addToCart(product, size, color);
+    });
+
+    productDialog.addEventListener("click", (event) => {
+      if (event.target.closest("[data-close-detail]")) {
+        productDialog.close();
+        return;
+      }
+      const button = event.target.closest("[data-detail-add]");
+      if (!button) return;
+      const product = products.find((item) => item.id === button.dataset.detailAdd);
+      if (!product) return;
+      const size = productDetail.querySelector('input[name="detail-size"]:checked')?.value;
+      const color = productDetail.querySelector('input[name="detail-color"]:checked')?.value;
+      if (!size || !color) return;
+      addToCart(product, size, color);
+      productDialog.close();
+    });
+
+    productDialog.addEventListener("click", (event) => {
+      if (event.target === productDialog) productDialog.close();
     });
 
     document.getElementById("cart-items").addEventListener("click", (event) => {
