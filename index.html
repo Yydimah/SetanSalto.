@@ -97,6 +97,7 @@
     </div>
   </footer>
 
+  <div id="cart-toast" class="pointer-events-none fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 translate-y-3 border border-white/10 border-l-2 border-l-[#ed2939] bg-[#171717] px-5 py-3 text-sm text-white opacity-0 shadow-xl transition duration-200" role="status" aria-live="polite" aria-atomic="true"></div>
   <div id="cart-backdrop" class="fixed inset-0 z-40 hidden bg-black/35 opacity-0 transition-opacity" aria-hidden="true"></div>
   <aside id="cart-drawer" class="drawer-scroll fixed inset-y-0 right-0 z-50 flex w-full max-w-[480px] translate-x-full flex-col bg-[#111] shadow-2xl transition-transform duration-300" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
     <div class="flex items-center justify-between border-b border-white/10 px-5 py-5 sm:px-7">
@@ -160,6 +161,7 @@
     ];
 
     const cart = new Map();
+    let cartToastTimeout;
     const formatRupiah = (amount) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(amount);
     const productGrid = document.getElementById("product-grid");
     const cartDrawer = document.getElementById("cart-drawer");
@@ -167,6 +169,16 @@
     const checkoutForm = document.getElementById("checkout-form");
     const checkoutMessage = document.getElementById("checkout-message");
     const whatsappButton = document.getElementById("whatsapp-button");
+    const cartToast = document.getElementById("cart-toast");
+
+    function showCartToast(productName) {
+      cartToast.textContent = `${productName} ditambahkan ke tas`;
+      cartToast.classList.remove("translate-y-3", "opacity-0");
+      window.clearTimeout(cartToastTimeout);
+      cartToastTimeout = window.setTimeout(() => {
+        cartToast.classList.add("translate-y-3", "opacity-0");
+      }, 2200);
+    }
 
     function renderProducts() {
       productGrid.innerHTML = products.map((product) => `
@@ -247,7 +259,7 @@
       const existing = cart.get(key);
       cart.set(key, { product, size, color, quantity: (existing?.quantity || 0) + 1 });
       renderCart();
-      openCart();
+      showCartToast(product.name);
     });
 
     document.getElementById("cart-items").addEventListener("click", (event) => {
