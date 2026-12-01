@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>Setan Salto</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; }
+    body { font-family: "DM Sans", sans-serif; }
+    h1, h2, h3, .brand-serif { font-family: "Oswald", sans-serif; }
+    .product-image { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+    .product-card:hover .product-image { transform: scale(1.045); }
+    .drawer-scroll { scrollbar-width: thin; scrollbar-color: #454545 transparent; }
+    .drawer-open { overflow: hidden; }
+    .color-swatch:checked + span { outline: 2px solid #ed2939; outline-offset: 3px; }
+    .size-option:checked + span { background: #ed2939; color: white; border-color: #ed2939; }
+    input::placeholder, textarea::placeholder { color: #777; }
+    select option { background: #171717; color: #f5f2ea; }
+  </style>
+</head>
+<body class="bg-[#090909] text-[#f5f2ea] antialiased">
+  <div class="bg-[#ed2939] px-4 py-2 text-center text-[10px] font-bold tracking-[.18em] text-white sm:text-xs">
+    GRATIS ONGKIR UNTUK PEMBELIAN MINIMAL Rp500.000
+  </div>
+
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-[#090909]/95 backdrop-blur">
+    <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
+      <a href="#" class="brand-serif text-[25px] font-bold uppercase tracking-[.02em]" aria-label="Setan Salto, beranda">setan<span class="text-[#ed2939]">salto.</span></a>
+      <nav class="hidden items-center gap-9 text-xs font-medium tracking-[.08em] text-[#aaa] md:flex" aria-label="Navigasi utama">
+        <a class="transition hover:text-[#ed2939]" href="#koleksi">KOLEKSI</a>
+        <a class="transition hover:text-[#ed2939]" href="#tentang">CERITA KAMI</a>
+        <a class="transition hover:text-[#ed2939]" href="#footer">KONTAK</a>
+      </nav>
+      <button id="open-cart" type="button" class="relative flex h-11 items-center gap-2 rounded-full border border-white/20 px-4 transition hover:border-[#ed2939]" aria-label="Buka keranjang, 0 item">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+        <span class="text-xs font-medium">Tas</span>
+        <span id="cart-count" class="grid h-5 min-w-5 place-items-center rounded-full bg-[#ed2939] px-1 text-[10px] font-semibold text-white">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[.9fr_1.1fr] lg:gap-16 lg:pb-24 lg:pt-20">
+      <div class="order-2 max-w-xl lg:order-1">
+        <p class="mb-5 text-[10px] font-semibold tracking-[.24em] text-[#ed2939] sm:text-xs">PAKAIAN PUNK UNTUK JALANAN</p>
+        <h1 class="brand-serif text-[44px] font-bold uppercase leading-[1.08] tracking-[-.02em] sm:text-6xl lg:text-[70px]">Lawan arus,<br><em class="font-medium text-[#ed2939]">pakai suaramu.</em></h1>
+        <p class="mt-6 max-w-md text-sm leading-7 text-[#aaa] sm:text-base">Kaos dengan sikap. Dibuat buat mereka yang memilih jalannya sendiri dan berani tampil beda.</p>
+        <a href="#koleksi" class="mt-8 inline-flex items-center gap-3 border-b border-[#ed2939] pb-2 text-xs font-semibold tracking-[.1em] transition hover:gap-5 hover:text-[#ed2939]">JELAJAHI KOLEKSI <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="order-1 relative h-[320px] overflow-hidden bg-[#191919] sm:h-[440px] lg:order-2 lg:h-[510px]">
+        <img class="h-full w-full object-cover object-[center_40%]" src="images/cover-1.jpeg" alt="Dua model memakai kaos hitam Setan Salto di jalanan">
+        <div class="absolute bottom-5 left-5 border-l-2 border-[#ed2939] bg-[#090909]/90 px-4 py-3 backdrop-blur sm:bottom-7 sm:left-7 sm:px-5">
+          <p class="text-[9px] tracking-[.18em] text-[#aaa]">INSPIRASI JALANAN</p>
+          <p class="brand-serif mt-1 text-lg">Built to stand out</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="koleksi" class="scroll-mt-24 border-y border-white/[.07] bg-[#111] py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="mb-9 flex items-end justify-between sm:mb-12">
+          <div>
+            <p class="mb-3 text-[10px] font-semibold tracking-[.22em] text-[#ed2939]">PAKAIAN DENGAN SIKAP</p>
+            <h2 class="brand-serif text-3xl tracking-[-.03em] sm:text-4xl">Merch pilihan</h2>
+          </div>
+          <span class="hidden text-xs tracking-[.12em] text-[#888] sm:block">01 — 06 / SETAN SALTO</span>
+        </div>
+        <div id="product-grid" class="grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3 lg:gap-x-8"></div>
+      </div>
+    </section>
+
+    <section id="tentang" class="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:px-8 sm:py-20 md:grid-cols-2 md:items-center md:gap-16">
+      <div class="overflow-hidden bg-[#191919]">
+        <img class="h-[270px] w-full object-cover object-center sm:h-[360px]" src="images/cover-2.jpeg" alt="Dua model memakai kaos putih Setan Salto dengan desain 3224">
+      </div>
+      <div class="max-w-lg">
+        <p class="mb-4 text-[10px] font-semibold tracking-[.22em] text-[#ed2939]">BUKAN SEKADAR KAOS</p>
+        <h2 class="brand-serif text-3xl leading-tight tracking-[-.03em] sm:text-4xl">Berdiri sendiri.<br>Bersuara lantang.</h2>
+        <p class="mt-5 text-sm leading-7 text-[#aaa]">Setan Salto membawa semangat jalanan ke setiap desain. Pilih kaos favoritmu, pakai dengan bangga, dan bawa sikapmu ke mana pun.</p>
+        <a href="#koleksi" class="mt-7 inline-flex items-center gap-3 border-b border-[#ed2939] pb-2 text-xs font-semibold tracking-[.1em] transition hover:text-[#ed2939]">PILIH KAOSMU <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="border-t border-white/10 bg-[#050505] px-5 py-10 text-white sm:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col justify-between gap-5 sm:flex-row sm:items-end">
+      <div>
+        <a href="#" class="brand-serif text-2xl font-bold uppercase tracking-[.02em]">setan<span class="text-[#ed2939]">salto.</span></a>
+        <p class="mt-2 text-xs text-white/55">Pakaian dengan sikap. Dibuat untuk jalanan.</p>
+      </div>
+      <p class="text-[10px] tracking-[.1em] text-white/45">© 2025 RONA STUDIO · DIBUAT DENGAN HATI DI INDONESIA</p>
+    </div>
+  </footer>
+
+  <div id="cart-backdrop" class="fixed inset-0 z-40 hidden bg-black/35 opacity-0 transition-opacity" aria-hidden="true"></div>
+  <aside id="cart-drawer" class="drawer-scroll fixed inset-y-0 right-0 z-50 flex w-full max-w-[480px] translate-x-full flex-col bg-[#111] shadow-2xl transition-transform duration-300" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+    <div class="flex items-center justify-between border-b border-white/10 px-5 py-5 sm:px-7">
+      <div>
+        <p class="text-[9px] font-semibold tracking-[.2em] text-[#ed2939]">PILIHANMU</p>
+        <h2 id="cart-title" class="brand-serif mt-1 text-2xl">Tas belanja</h2>
+      </div>
+      <button id="close-cart" type="button" class="grid h-10 w-10 place-items-center rounded-full transition hover:bg-white/10" aria-label="Tutup keranjang">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m18 6-12 12M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="cart-items" class="drawer-scroll min-h-0 flex-1 overflow-y-auto px-5 sm:px-7"></div>
+    <div class="flex max-h-[68vh] min-h-0 shrink-0 flex-col overflow-hidden border-t border-white/10 bg-[#111] px-5 pb-6 pt-5 sm:px-7">
+      <div class="mb-4 flex justify-between text-sm"><span class="text-[#aaa]">Total belanja</span><strong id="cart-total" class="font-semibold">Rp0</strong></div>
+      <p class="mb-5 text-[11px] leading-5 text-[#888]">Ongkos kirim akan dikonfirmasi melalui WhatsApp setelah pesanan diterima.</p>
+      <form id="checkout-form" class="flex min-h-0 flex-1 flex-col gap-4">
+        <div class="drawer-scroll min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain">
+        <div>
+          <label for="customer-name" class="mb-1.5 block text-[11px] font-semibold">Nama lengkap <span class="text-[#ed2939]">*</span></label>
+          <input id="customer-name" name="name" autocomplete="name" required maxlength="100" class="w-full border border-white/15 bg-[#1a1a1a] px-3 py-2.5 text-sm text-white outline-none transition focus:border-[#ed2939]" placeholder="Nama penerima">
+        </div>
+        <div>
+          <label for="customer-phone" class="mb-1.5 block text-[11px] font-semibold">Nomor WhatsApp <span class="text-[#ed2939]">*</span></label>
+          <input id="customer-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9+() -]{9,18}" maxlength="18" title="Masukkan nomor telepon yang valid (minimal 9 karakter)." class="w-full border border-white/15 bg-[#1a1a1a] px-3 py-2.5 text-sm text-white outline-none transition focus:border-[#ed2939]" placeholder="08xxxxxxxxxx">
+        </div>
+        <div>
+          <label for="customer-address" class="mb-1.5 block text-[11px] font-semibold">Alamat lengkap <span class="text-[#ed2939]">*</span></label>
+          <textarea id="customer-address" name="address" autocomplete="street-address" required maxlength="500" rows="3" class="w-full resize-y border border-white/15 bg-[#1a1a1a] px-3 py-2.5 text-sm text-white outline-none transition focus:border-[#ed2939]" placeholder="Jalan, Kecamatan, Kota, Kode Pos"></textarea>
+        </div>
+        <div>
+          <label for="payment-method" class="mb-1.5 block text-[11px] font-semibold">Metode pembayaran <span class="text-[#ed2939]">*</span></label>
+          <select id="payment-method" name="payment" required class="w-full border border-white/15 bg-[#1a1a1a] px-3 py-2.5 text-sm text-white outline-none transition focus:border-[#ed2939]">
+            <option value="" disabled selected>Pilih metode pembayaran</option>
+            <option value="Transfer Bank">Transfer Bank</option>
+            <option value="COD">COD (Bayar di tempat)</option>
+            <option value="QRIS">QRIS</option>
+          </select>
+        </div>
+        <div>
+          <label for="customer-note" class="mb-1.5 block text-[11px] font-semibold">Catatan <span class="font-normal text-[#888]">(opsional)</span></label>
+          <textarea id="customer-note" name="note" maxlength="300" rows="2" class="w-full resize-y border border-white/15 bg-[#1a1a1a] px-3 py-2.5 text-sm text-white outline-none transition focus:border-[#ed2939]" placeholder="Pesan tambahan untuk kami"></textarea>
+        </div>
+        <p id="checkout-message" class="hidden text-xs leading-5 text-red-700" role="alert"></p>
+        </div>
+        <button id="whatsapp-button" type="submit" class="flex w-full shrink-0 items-center justify-center gap-2 bg-[#ed2939] px-5 py-3.5 text-xs font-bold tracking-[.08em] text-white transition hover:bg-[#c81929] disabled:cursor-not-allowed disabled:opacity-40">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.56 0 .23 5.32.23 11.87c0 2.09.55 4.13 1.59 5.93L.13 24l6.36-1.67a11.9 11.9 0 0 0 5.6 1.43h.01c6.54 0 11.87-5.32 11.88-11.87a11.8 11.8 0 0 0-3.46-8.41ZM12.1 21.75a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.77.99 1.01-3.67-.24-.38a9.84 9.84 0 0 1-1.51-5.23c0-5.46 4.45-9.9 9.92-9.9a9.85 9.85 0 0 1 7.01 2.9 9.85 9.85 0 0 1 2.9 7.02c0 5.46-4.45 9.9-9.92 9.9Zm5.44-7.42c-.3-.15-1.77-.87-2.05-.97-.28-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.47-2.4-1.48-.89-.8-1.49-1.78-1.67-2.08-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.1 4.48.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+          PESAN VIA WHATSAPP
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <script>
+    const products = [
+      { id: "kaos-3224", name: "Kaos 3224", price: 289000, category: "KAOS", image: "images/product-1.jpeg", alt: "Kaos hitam Setan Salto 3224 dengan desain dua sisi", colors: [{ name: "Hitam", hex: "#252323" }] },
+      { id: "kaos-cyclepank", name: "Kaos Cyclepank", price: 329000, category: "KAOS", image: "images/product-2.jpeg", alt: "Kaos hitam Cyclepank dengan desain Without Drunkenness or Prayer", colors: [{ name: "Hitam", hex: "#252323" }] },
+      { id: "kaos-setansalto", name: "Kaos Setan Salto", price: 379000, category: "KAOS", image: "images/product-3.jpeg", alt: "Kaos hitam Setan Salto dengan ilustrasi depan dan desain 3224 di belakang", colors: [{ name: "Hitam", hex: "#252323" }] },
+      { id: "kaos-3224-putih", name: "Kaos 3224 Hitam", price: 459000, category: "KAOS", image: "images/product-4.jpeg", alt: "Kaos hitam 3224 dengan desain Setan Salto", colors: [{ name: "Hitam", hex: "#252323" }] },
+      { id: "kaos-setansalto-putih", name: "Kaos Setan Salto Putih", price: 349000, category: "KAOS", image: "images/product-5.jpeg", alt: "Kaos putih Setan Salto dengan desain kepalan tangan", colors: [{ name: "Putih", hex: "#f0eee8" }] },
+      { id: "kaos-3224-fist", name: "Kaos 3224 Fist", price: 199000, category: "KAOS", image: "images/product-6.jpeg", alt: "Kaos putih 3224 dengan desain kepalan tangan", colors: [{ name: "Putih", hex: "#f0eee8" }] }
+    ];
+
+    const cart = new Map();
+    const formatRupiah = (amount) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(amount);
+    const productGrid = document.getElementById("product-grid");
+    const cartDrawer = document.getElementById("cart-drawer");
+    const cartBackdrop = document.getElementById("cart-backdrop");
+    const checkoutForm = document.getElementById("checkout-form");
+    const checkoutMessage = document.getElementById("checkout-message");
+    const whatsappButton = document.getElementById("whatsapp-button");
+
+    function renderProducts() {
+      productGrid.innerHTML = products.map((product) => `
+        <article class="product-card min-w-0">
+          <div class="group relative aspect-[.78] overflow-hidden bg-[#1c1c1c]">
+            <img class="product-image h-full w-full object-cover" src="${product.image}" alt="${product.alt}" loading="lazy">
+            <span class="absolute left-3 top-3 bg-[#ed2939] px-2.5 py-1.5 text-[8px] font-bold tracking-[.15em] text-white sm:left-4 sm:top-4 sm:text-[9px]">${product.category}</span>
+          </div>
+          <div class="pt-4">
+            <div class="flex items-start justify-between gap-2">
+              <div><h3 class="brand-serif text-base sm:text-lg">${product.name}</h3><p class="mt-1 text-xs font-medium">${formatRupiah(product.price)}</p></div>
+              <div class="flex gap-1.5 pt-1.5" role="group" aria-label="Pilih warna ${product.name}">
+                ${product.colors.map((color, index) => `<label class="cursor-pointer" title="${color.name}"><input class="color-swatch sr-only" type="radio" name="color-${product.id}" value="${color.name}" ${index === 0 ? "checked" : ""} aria-label="${color.name}"><span class="block h-3.5 w-3.5 rounded-full border border-white/20 sm:h-4 sm:w-4" style="background-color:${color.hex}"></span></label>`).join("")}
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-2">
+              <div class="flex gap-1" role="group" aria-label="Pilih ukuran ${product.name}">
+                ${["S", "M", "L", "XL"].map((size, index) => `<label class="cursor-pointer"><input class="size-option sr-only" type="radio" name="size-${product.id}" value="${size}" ${index === 1 ? "checked" : ""} aria-label="Ukuran ${size}"><span class="grid h-7 min-w-7 place-items-center border border-white/20 px-1.5 text-[9px] transition hover:border-[#ed2939] sm:h-8 sm:min-w-8 sm:text-[10px]">${size}</span></label>`).join("")}
+              </div>
+              <button type="button" data-add="${product.id}" class="whitespace-nowrap border-b border-[#ed2939] pb-1 text-[9px] font-bold tracking-[.06em] transition hover:text-[#ed2939] sm:text-[10px]">TAMBAH +</button>
+            </div>
+          </div>
+        </article>`).join("");
+    }
+
+    function cartQuantity() {
+      return [...cart.values()].reduce((sum, item) => sum + item.quantity, 0);
+    }
+
+    function renderCart() {
+      const count = cartQuantity();
+      const total = [...cart.values()].reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+      document.getElementById("cart-count").textContent = count;
+      document.getElementById("open-cart").setAttribute("aria-label", `Buka keranjang, ${count} item`);
+      document.getElementById("cart-total").textContent = formatRupiah(total);
+      whatsappButton.disabled = count === 0;
+      const cartItems = document.getElementById("cart-items");
+      if (count === 0) {
+        cartItems.innerHTML = `<div class="flex h-full min-h-44 flex-col items-center justify-center text-center"><span class="mb-4 text-3xl text-[#ed2939]">○</span><p class="brand-serif text-xl">Tasmu masih kosong</p><p class="mt-2 text-xs text-[#888]">Pilih merch favoritmu dulu.</p></div>`;
+        return;
+      }
+      cartItems.innerHTML = [...cart.entries()].map(([key, item]) => `
+        <div class="flex gap-4 border-b border-white/10 py-5">
+          <img class="h-24 w-[76px] shrink-0 object-cover" src="${item.product.image}" alt="${item.product.alt}">
+          <div class="min-w-0 flex-1">
+            <div class="flex justify-between gap-2"><div><h3 class="brand-serif text-base">${item.product.name}</h3><p class="mt-1 text-[10px] text-[#aaa]">Ukuran ${item.size} · ${item.color}</p></div><button type="button" data-remove="${key}" class="self-start p-1 text-[#888] hover:text-[#ed2939]" aria-label="Hapus ${item.product.name}"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg></button></div>
+            <div class="mt-3 flex items-center justify-between"><div class="flex items-center border border-white/20"><button type="button" data-quantity="-1" data-key="${key}" class="grid h-7 w-7 place-items-center text-sm hover:bg-white/10" aria-label="Kurangi jumlah">−</button><span class="w-7 text-center text-xs">${item.quantity}</span><button type="button" data-quantity="1" data-key="${key}" class="grid h-7 w-7 place-items-center text-sm hover:bg-white/10" aria-label="Tambah jumlah">+</button></div><p class="text-xs font-semibold">${formatRupiah(item.product.price * item.quantity)}</p></div>
+          </div>
+        </div>`).join("");
+    }
+
+    function openCart() {
+      cartDrawer.classList.remove("translate-x-full");
+      cartDrawer.setAttribute("aria-hidden", "false");
+      cartBackdrop.classList.remove("hidden");
+      document.body.classList.add("drawer-open");
+      requestAnimationFrame(() => cartBackdrop.classList.remove("opacity-0"));
+      document.getElementById("close-cart").focus();
+    }
+
+    function closeCart() {
+      cartDrawer.classList.add("translate-x-full");
+      cartDrawer.setAttribute("aria-hidden", "true");
+      cartBackdrop.classList.add("opacity-0");
+      document.body.classList.remove("drawer-open");
+      window.setTimeout(() => cartBackdrop.classList.add("hidden"), 300);
+      document.getElementById("open-cart").focus();
+    }
+
+    productGrid.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-add]");
+      if (!button) return;
+      const product = products.find((item) => item.id === button.dataset.add);
+      if (!product) return;
+      const size = productGrid.querySelector(`input[name="size-${product.id}"]:checked`).value;
+      const color = productGrid.querySelector(`input[name="color-${product.id}"]:checked`).value;
+      const key = `${product.id}-${size}-${color}`;
+      const existing = cart.get(key);
+      cart.set(key, { product, size, color, quantity: (existing?.quantity || 0) + 1 });
+      renderCart();
+      openCart();
+    });
+
+    document.getElementById("cart-items").addEventListener("click", (event) => {
+      const removeButton = event.target.closest("[data-remove]");
+      if (removeButton) cart.delete(removeButton.dataset.remove);
+      const quantityButton = event.target.closest("[data-quantity]");
+      if (quantityButton) {
+        const item = cart.get(quantityButton.dataset.key);
+        if (item) {
+          item.quantity += Number(quantityButton.dataset.quantity);
+          if (item.quantity <= 0) cart.delete(quantityButton.dataset.key);
+        }
+      }
+      renderCart();
+    });
+
+    document.getElementById("open-cart").addEventListener("click", openCart);
+    document.getElementById("close-cart").addEventListener("click", closeCart);
+    cartBackdrop.addEventListener("click", closeCart);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && cartDrawer.getAttribute("aria-hidden") === "false") closeCart();
+    });
+
+    checkoutForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      checkoutMessage.classList.add("hidden");
+      if (cart.size === 0) {
+        checkoutMessage.textContent = "Tambahkan produk ke tas sebelum membuat pesanan.";
+        checkoutMessage.classList.remove("hidden");
+        return;
+      }
+      if (!checkoutForm.reportValidity()) return;
+
+      const formData = new FormData(checkoutForm);
+      const customer = {
+        name: String(formData.get("name")).trim(),
+        phone: String(formData.get("phone")).trim(),
+        address: String(formData.get("address")).trim(),
+        payment: String(formData.get("payment")),
+        note: String(formData.get("note")).trim()
+      };
+      if (!customer.name || !customer.phone || !customer.address) {
+        checkoutMessage.textContent = "Mohon isi seluruh data wajib dengan benar.";
+        checkoutMessage.classList.remove("hidden");
+        return;
+      }
+
+      const items = [...cart.values()];
+      const total = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+      const lines = [
+        "Halo Setan Salto, saya ingin memesan:",
+        "",
+        ...items.flatMap((item, index) => [
+          `${index + 1}. ${item.product.name}`,
+          `   Ukuran: ${item.size} | Warna: ${item.color} | Jumlah: ${item.quantity}`,
+          `   Subtotal: ${formatRupiah(item.product.price * item.quantity)}`
+        ]),
+        "",
+        `Total harga: ${formatRupiah(total)}`,
+        "",
+        "Data pengiriman:",
+        `Nama: ${customer.name}`,
+        `WhatsApp: ${customer.phone}`,
+        `Alamat: ${customer.address}`,
+        `Metode pembayaran: ${customer.payment}`,
+        `Catatan: ${customer.note || "-"}`
+      ];
+      const whatsappUrl = `https://wa.me/6285934748169?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.location.assign(whatsappUrl);
+    });
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
